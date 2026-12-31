@@ -4,7 +4,9 @@ Aplicación Android para encontrar oportunidades de segunda mano y calcular már
 
 ## Estado: MVP funcional (0.1.0)
 
-- Búsqueda manual en Wallapop, eBay España y Google Shopping.
+- Búsqueda por palabra clave en Wallapop, eBay España y Google Shopping.
+- Búsqueda ampliada de gangas en la web con términos como ganga, barato, chollo y lote.
+- Filtros de categoría, zona y precio máximo.
 - Categorías de videojuegos retro, consolas originales, Smash/amiibo, mandos, lotes y otros.
 - Búsquedas guardadas localmente en el dispositivo.
 - Calculadora de beneficio con gastos y comisión.
