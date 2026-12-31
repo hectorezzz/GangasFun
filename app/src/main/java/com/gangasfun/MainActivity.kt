@@ -114,10 +114,10 @@ fun GangasFunApp() {
             when (tab) {
                 0 -> LazyColumn(Modifier.fillMaxSize().padding(padding).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     item {
-                        Text("Buscador", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-                        Text("Busca en varias plataformas. Cada botón abre los resultados actuales en su web o app.", style = MaterialTheme.typography.bodyMedium)
+                        Text("Buscador de gangas", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                        Text("Escribe una palabra clave (por ejemplo: Game Boy, Smash Bros o Nintendo 3DS) y abre búsquedas con anuncios actuales en varias plataformas.", style = MaterialTheme.typography.bodyMedium)
                     }
-                    item { OutlinedTextField(query, { query = it }, label = { Text("¿Qué buscas?") }, modifier = Modifier.fillMaxWidth(), singleLine = true) }
+                    item { OutlinedTextField(query, { query = it }, label = { Text("Palabra clave") }, placeholder = { Text("Ej. Game Boy, amiibo, Nintendo 3DS...") }, modifier = Modifier.fillMaxWidth(), singleLine = true) }
                     item {
                         var expanded by remember { mutableStateOf(false) }
                         ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
@@ -149,10 +149,11 @@ fun GangasFunApp() {
                             Button(onClick = { openSearch("https://es.wallapop.com/app/search?keywords=${encoded(q)}") }, modifier = Modifier.fillMaxWidth()) { Text("Wallapop") }
                             OutlinedButton(onClick = { openSearch("https://www.ebay.es/sch/i.html?_nkw=${encoded(q)}") }, modifier = Modifier.fillMaxWidth()) { Text("eBay España") }
                             OutlinedButton(onClick = { openSearch("https://www.google.com/search?tbm=shop&q=${encoded(q)}") }, modifier = Modifier.fillMaxWidth()) { Text("Google Shopping") }
+                            OutlinedButton(onClick = { openSearch("https://www.google.com/search?q=${encoded("$q (ganga OR barato OR chollo OR lote)")}") }, modifier = Modifier.fillMaxWidth()) { Text("Buscar gangas en toda la web") }
                             OutlinedButton(onClick = { openSearch("https://www.google.com/search?q=${encoded(q)}+site%3Aes.wallapop.com") }, modifier = Modifier.fillMaxWidth()) { Text("Más resultados web") }
                         }
                     }
-                    item { Text("Nota: la app abre búsquedas reales en las plataformas; no extrae anuncios privados ni simula resultados.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                    item { Text("La palabra clave se combina con categoría, zona y precio máximo. Los resultados se consultan en directo en cada plataforma; GangasFun no inventa anuncios ni marca como comprobado algo que no ha verificado.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 }
                 1 -> LazyColumn(Modifier.fillMaxSize().padding(padding).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     item { Text("Búsquedas guardadas", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold) }
